@@ -1,0 +1,60 @@
+# ── Battery Energy Arbitrage — project configuration ─────────────────────────
+# Every knob the pipeline reads lives here so nothing is hard-coded in the code.
+
+market:
+  # DE-LU day-ahead wholesale price (EPEX), the target we forecast and trade against.
+  smard_filter: 4169          # SMARD "Großhandelspreis" (wholesale price)
+  smard_region: "DE-LU"       # German-Luxembourg bidding zone
+  resolution: "hour"          # "hour" | "quarterhour" (15-min era from 2025-10-01)
+  timezone_display: "Europe/Berlin"   # everything is UTC internally; localise only for display
+
+data:
+  # History window the *local* pipeline pulls. The in-sandbox demo uses a shorter
+  # recent slice (see demo.window_weeks) because the fetch tool is rate/context limited.
+  start: "2022-01-01"
+  end:   null                 # null = up to latest available
+  raw_dir: "data/raw"
+  parquet_dir: "data"
+
+demo:
+  # Used only by the reproducible sandbox run. Local runs use the full window above.
+  window_weeks: 26            # ~6 months of real DE-LU prices
+
+# Gate closure: day-ahead auction closes 12:00 CET on D-1. No feature may use
+# information published at/after this instant for delivery day D.
+gate:
+  closure_local: "12:00"
+  closure_tz: "Europe/Berlin"
+
+battery:
+  energy_capacity_mwh: 2.0    # usable capacity E_cap
+  power_charge_mw: 1.0        # max charge power  P_ch   (here: 2h battery, 0.5C)
+  power_discharge_mw: 1.0     # max discharge power P_dis
+  eff_charge: 0.95            # η_ch
+  eff_discharge: 0.95         # η_dis  → round-trip ≈ 0.9025
+  soc_initial_frac: 0.5       # starting state of charge as fraction of capacity
+  # Optional realism toggles (default off, flagged loudly in the README).
+  throughput_cost_eur_per_mwh: 0.0   # λ: per-MWh degradation/wear cost
+  grid_fee_eur_per_mwh: 0.0          # network charges / levies (a real operator pays these)
+
+optimizer:
+  solver: "HiGHS"             # "HiGHS" (preferred) | "CBC" (PuLP default fallback)
+  horizon_hours: 36           # rolling horizon; commit first 24h, carry SoC forward
+  commit_hours: 24
+  forbid_simultaneous: true   # MILP binary to block charge+discharge; matters here — 12.7% of hours are negative
+
+forecast:
+  model: "lightgbm"           # "lightgbm" | "hgb" (sklearn fallback) | baseline names
+  # NOTE: these cadences suit the ~70-day sandbox demo. For a multi-year local run,
+  # raise to retrain_every_days: 30 and train_min_days: 365.
+  retrain_every_days: 14      # walk-forward retrain cadence
+  train_min_days: 30          # minimum history before the first forecast
+  lags_days: [1, 2, 7]        # price lags known before noon D-1
+  roll_windows_days: [3, 7]   # rolling mean / volatility windows
+
+backtest:
+  # Held-out test period is everything after this fraction of the data.
+  train_fraction: 0.5
+  capture_ratio_alarm: 0.98   # fail the build if forecast profit ≥ 98% of perfect foresight (leak red flag)
+
+random_seed: 42

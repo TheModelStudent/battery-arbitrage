@@ -1,0 +1,55 @@
+{
+  "window": {
+    "start": "2026-04-05",
+    "end": "2026-06-14",
+    "hours": 1680,
+    "pct_negative": 12.7
+  },
+  "summary": {
+    "Perfect foresight": {
+      "days": 40,
+      "realized_eur": 11097.32,
+      "perfect_eur": 11097.32,
+      "capture_ratio": 1.0,
+      "realized_eur_per_day": 277.433,
+      "forecast_mae": 0.0,
+      "losing_days_share": 0.0,
+      "worst_day_eur": 103.747
+    },
+    "LightGBM": {
+      "days": 40,
+      "realized_eur": 9858.724,
+      "perfect_eur": 11097.32,
+      "capture_ratio": 0.888,
+      "realized_eur_per_day": 246.468,
+      "forecast_mae": 24.392,
+      "losing_days_share": 0.0,
+      "worst_day_eur": 75.662
+    },
+    "Seasonal-naive": {
+      "days": 40,
+      "realized_eur": 10060.834,
+      "perfect_eur": 11097.32,
+      "capture_ratio": 0.907,
+      "realized_eur_per_day": 251.521,
+      "forecast_mae": 32.981,
+      "losing_days_share": 0.0,
+      "worst_day_eur": 77.398
+    },
+    "Naive": {
+      "days": 40,
+      "realized_eur": 9453.08,
+      "perfect_eur": 11097.32,
+      "capture_ratio": 0.852,
+      "realized_eur_per_day": 236.327,
+      "forecast_mae": 28.034,
+      "losing_days_share": 0.0,
+      "worst_day_eur": 23.041
+    }
+  },
+  "leak_tests": {
+    "real_capture": 0.888,
+    "null_capture": -0.104,
+    "capture_ceiling_ok": true
+  }
+}

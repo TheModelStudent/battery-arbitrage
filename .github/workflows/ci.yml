@@ -1,0 +1,46 @@
+name: ci
+
+# The leak-detection suite is a BUILD GATE: if any test reintroduces look-ahead
+# bias, or the capture ratio creeps implausibly close to perfect foresight, CI
+# fails. That is the whole point — the honesty is enforced, not just claimed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Gate tests (future-blackout leak proof)
+        run: pytest -q tests/
+
+      - name: Leak-detection suite (permutation / capture-ceiling / deliberate-leak)
+        run: python backtest/leakage_tests.py
+
+      - name: End-to-end reproduction smoke test
+        run: python run_all.py
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-results
+          path: |
+            results/
+            artifacts/

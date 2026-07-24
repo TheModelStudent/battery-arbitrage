@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "battery-arbitrage"
+version = "1.0.0"
+description = "Leak-proof walk-forward backtester for German (DE-LU) day-ahead battery arbitrage."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Archit" }]
+keywords = ["energy", "electricity-price", "battery", "arbitrage", "forecasting", "optimization", "backtesting"]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyarrow>=12.0",
+    "requests>=2.28",
+    "scikit-learn>=1.3",
+    "lightgbm>=4.0",
+    "pulp>=2.7",
+    "highspy>=1.5",
+    "holidays>=0.40",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.30"]
+entsoe = ["entsoe-py>=0.6"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/USERNAME/battery-arbitrage"
+Repository = "https://github.com/USERNAME/battery-arbitrage"
+
+# Console entry points — work after `pip install -e .` (editable keeps config.yaml
+# and data/ resolvable relative to the repo).
+[project.scripts]
+battery-arb-data = "data.build_dataset:build"
+battery-arb-run = "run_all:main"
+battery-arb-predict = "predict:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["data", "features", "forecast", "optimize", "backtest"]
+include = ["run_all.py", "predict.py", "config.yaml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
