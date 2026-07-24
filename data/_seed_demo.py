@@ -1,12 +1,12 @@
 """
-Seed data/raw/ with REAL DE-LU day-ahead prices fetched from SMARD.
+Seed data/raw/ with real DE-LU day-ahead prices pulled from SMARD.
 
-Why this file exists: the sandbox used to build this project cannot reach
-smard.de directly, so the 10 contiguous weekly price files were pulled through a
-fetch tool and pasted here verbatim. Running this script writes them into
-data/raw/ in the exact shape SMARD serves, so `ingest_smard.load_cached_raw`
-rebuilds prices.parquet on genuine data. On your own machine you do NOT need
-this — just run `python data/ingest_smard.py`, which pulls the full history live.
+This exists so the repo works out of the box without hitting the network:
+10 contiguous weeks of real price data are pasted below in the exact shape
+SMARD serves it. Running this script writes them into data/raw/ so
+`ingest_smard.load_cached_raw` can rebuild prices.parquet from genuine data
+with zero setup. If you have network access, you don't need this at all -
+just run `python data/ingest_smard.py`, which pulls the full history live.
 
 Source: SMARD.de filter=4169 (wholesale price), region=DE-LU, resolution=hour.
 Coverage: 10 contiguous weeks, ~2026-03-08 .. 2026-05-25 (UTC), 1680 hourly points.

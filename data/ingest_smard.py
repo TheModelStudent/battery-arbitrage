@@ -22,7 +22,7 @@ Leak-relevant design — two timestamps per row:
 This module works two ways:
   * fetch_prices()      — live HTTP (works anywhere with open network).
   * load_cached_raw()   — rebuild from weekly JSON files saved under data/raw/.
-                          Used to reproduce the run in a sandboxed/offline env.
+                          Used when you want to reproduce a run offline, or in CI.
 """
 from __future__ import annotations
 

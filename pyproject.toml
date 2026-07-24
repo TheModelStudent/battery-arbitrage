@@ -31,10 +31,10 @@ entsoe = ["entsoe-py>=0.6"]
 dev = ["pytest>=7.0", "ruff>=0.4"]
 
 [project.urls]
-Homepage = "https://github.com/USERNAME/battery-arbitrage"
-Repository = "https://github.com/USERNAME/battery-arbitrage"
+Homepage = "https://github.com/TheModelStudent/battery-arbitrage"
+Repository = "https://github.com/TheModelStudent/battery-arbitrage"
 
-# Console entry points — work after `pip install -e .` (editable keeps config.yaml
+# Console entry points, work after `pip install -e .` (editable keeps config.yaml
 # and data/ resolvable relative to the repo).
 [project.scripts]
 battery-arb-data = "data.build_dataset:build"
